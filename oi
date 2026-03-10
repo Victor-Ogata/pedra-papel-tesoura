@@ -1,0 +1,21 @@
+import random
+
+opcoes = ["pedra","papel","tesoura"]
+while True:
+    jogador = input("escolha pedra papel ou tesoura:").lower()
+    if jogador not in opcoes:
+        print("Inválido!\n")
+        continue
+    computador = random.choice(opcoes)
+    print("computador", computador)
+    if jogador == computador:
+        print("Empate!\n")
+    elif (jogador == "pedra" and computador == "tesoura") or \
+         (jogador == "papel" and computador == "pedra") or \
+         (jogador == "tesoura" and computador == "papel"):
+        print("vc venceu!\n")
+    else:
+        print("Computador venceu!\n")
+
+    if input("Jogar de novo? (s/n): ").lower() != "s":
+        break
